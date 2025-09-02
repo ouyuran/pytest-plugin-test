@@ -1,5 +1,8 @@
 import pytest
 import functools
+# Top-level imports - monkey patch should support from-import now
+from another_module import another_function
+from package_a.submodule_b import target_function
 
 
 def other_decorator(func):
@@ -39,8 +42,12 @@ def test_second_case():
     do_something()
     """Second test case to verify plugin functionality"""
     
-    # Import and call another function for testing
-    from another_module import another_function
+    # Call functions directly - should work with monkey patch
     another_function()
+    target_function()
+    
+    # Test dynamic import - should also work with monkey patch
+    from another_module import helper_function
+    helper_function()
     
     assert "hello" == "hello"

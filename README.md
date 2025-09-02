@@ -60,6 +60,10 @@ PYTEST_PATCH_FUNCTIONS="test_example.do_something,another_module.another_functio
 PYTEST_PATCH_FUNCTIONS="" uv run pytest test_example.py -v -s
 ```
 
+```bash
+PYTEST_PATCH_FUNCTIONS="test_example.do_something,submodule_b.target_function,another_module.another_function" uv run pytest test_example.py -v -s
+```
+
 No additional installation needed - uv will automatically manage dependencies!
 
 ## Expected Output Examples
