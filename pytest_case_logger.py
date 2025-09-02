@@ -97,14 +97,10 @@ def pytest_collection_modifyitems(config, items):
                 if func_key not in patched_functions:
                     original_func = getattr(target_module, function_name)
                     if callable(original_func):
-                        # Check if already patched to avoid double patching
-                        if not hasattr(original_func, '__wrapped__'):
-                            decorated_func = log_function_call(original_func)
-                            setattr(target_module, function_name, decorated_func)
-                            patched_functions.add(func_key)
-                            print(f"Patched function: {patch_spec}")
-                        else:
-                            print(f"Function {patch_spec} already patched")
+                        decorated_func = log_function_call(original_func)
+                        setattr(target_module, function_name, decorated_func)
+                        patched_functions.add(func_key)
+                        print(f"Patched function: {patch_spec}")
                     else:
                         print(f"Warning: {patch_spec} is not callable")
                 else:

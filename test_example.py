@@ -1,4 +1,16 @@
 import pytest
+import functools
+
+
+def other_decorator(func):
+    """Another decorator for testing"""
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print("  [other_decorator before]")
+        result = func(*args, **kwargs)
+        print("  [other_decorator after]") 
+        return result
+    return wrapper
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -12,6 +24,7 @@ def session_fixture():
 def case_fixture():
     yield
 
+@other_decorator
 def do_something():
     pass
 
